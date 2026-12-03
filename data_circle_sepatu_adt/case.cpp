@@ -12,6 +12,10 @@ struct Sepatu {
     string warna;
     double harga;
 };
+int jumlah;
+int i;
+int palingMahal, palingMurah;
+double totalHarga;
 
 
 void tampilkanSepatu(Sepatu s) {
@@ -26,10 +30,10 @@ void tampilkanSepatu(Sepatu s) {
 int main() {
 
     // kamus global
-    const int JUMLAH = 5;
+    jumlah = 5;
 
     
-    Sepatu daftarSepatu[JUMLAH] = {
+    Sepatu daftarSepatu[jumlah] = {
         {"Nadia", "Nike", 38, "Pink White", 1200000},
         {"Ira", "Adidas", 37, "Black Purple", 1100000},
         {"Rania", "New Balance", 39, "Blue", 1350000},
@@ -45,24 +49,24 @@ int main() {
     
     cout << "             DAFTAR SEPATU" << endl;
 
-    for (int i = 0; i < JUMLAH; i++) {
+    for ( i = 0; i < jumlah; i++) {
         cout << "\nData ke-" << i + 1 << endl;
         tampilkanSepatu(daftarSepatu[i]);
         cout << "-------------------------------------------" << endl;
     }
 
     
-    double totalHarga = 0;
+    totalHarga = 0;
 
-    for (int i = 0; i < JUMLAH; i++) {
+    for (i = 0; i < jumlah; i++) {
         totalHarga += daftarSepatu[i].harga;
     }
 
     
-    int palingMahal = 0;
-    int palingMurah = 0;
+    palingMahal = 0;
+    palingMurah = 0;
 
-    for (int i = 1; i < JUMLAH; i++) {
+    for (i = 1; i < jumlah; i++) {
 
         if (daftarSepatu[i].harga > daftarSepatu[palingMahal].harga) {
             palingMahal = i;

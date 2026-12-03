@@ -7,6 +7,8 @@ int angka;
 int angkaArray[100]; 
 int besar, kecil;
 int total, rataRata;
+int temp;
+int j;
 
 int main () {
     cout << "Masukkan jumlah angka: ";
@@ -22,6 +24,28 @@ int main () {
     }
 
     cout << "Menampilkan angka: " << endl;
+    i = 0;
+    while (i < jumlah) {
+        cout << angkaArray[i] << " ";
+        i = i + 1;
+    }
+    cout << endl;
+
+    cout << "mengurutkan angka dari yang terbesar ke terkecil" << endl;
+    i = 0;
+    while (i < jumlah - 1) {
+        j = i + 1;
+        while (j < jumlah) {
+            if (angkaArray[i] < angkaArray[j]) {
+                temp = angkaArray[i];
+                angkaArray[i] = angkaArray[j];
+                angkaArray[j] = temp;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    cout << "Angka setelah diurutkan: " << endl;
     i = 0;
     while (i < jumlah) {
         cout << angkaArray[i] << " ";
@@ -47,7 +71,6 @@ int main () {
     cout << "Angka terbesar: " << besar << endl;
     cout << "Angka terkecil: " << kecil << endl;
 
-    cout << "nilai rata rata nya: " << endl;
     total = 0;
     i = 0;
     while (i < jumlah) {
