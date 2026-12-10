@@ -2,19 +2,33 @@
 
 using namespace std;
 
-// kamus
-int alas, tinggi;
-double luas;
+int main() {
+    // Kamus
+    double alas, tinggi;
+    double sisi1, sisi2, sisi3;
+    double luas, keliling;
 
-int main () {
-    cout << "luas segitiga" << endl;
-    cout << "masukan alas : ";
+    // Input
+    cout << "=== Luas dan Keliling Segitiga ===" << endl;
+    cout << "Masukkan alas   : ";
     cin >> alas;
-    
-    cout << "masukan tinggi : ";
+    cout << "Masukkan tinggi : ";
     cin >> tinggi;
+    cout << "Masukkan sisi 1 : ";
+    cin >> sisi1;
+    cout << "Masukkan sisi 2 : ";
+    cin >> sisi2;
+    cout << "Masukkan sisi 3 : ";
+    cin >> sisi3;
 
-    luas = (alas * tinggi) * 0.5;
-    cout << luas << endl;
+    // Proses
+    luas = 0.5 * alas * tinggi;
+    keliling = sisi1 + sisi2 + sisi3;
 
+    // Output
+    cout << endl;
+    cout << "Luas segitiga     : " << luas << endl;
+    cout << "Keliling segitiga : " << keliling << endl;
+
+    return 0;
 }
