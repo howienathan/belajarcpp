@@ -16,6 +16,7 @@ int minHarga;
 int maxHarga;
 int minUkuran;
 int maxUkuran;
+int jumlahArray;
 
 int main() {
 
@@ -56,8 +57,9 @@ int main() {
     cout << sepatu[2].merk << " " << sepatu[2].tipe << " " << sepatu[2].warna << " " << sepatu[2].ukuran << " " << sepatu[2].harga << endl;
     cout << "===============================\n";
 
+    jumlahArray = sizeof(sepatu) / sizeof(sepatu[0]);
     cout << "mencari rata rata harga sepatu\n";
-    cout << "rata rata harga sepatu: " << totalHarga / 3 << endl;
+    cout << "rata rata harga sepatu: " << totalHarga / jumlahArray << endl;
 
     cout << "menampilkan harga sepatu paling murah\n";
 

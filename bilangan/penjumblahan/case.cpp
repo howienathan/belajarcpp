@@ -2,15 +2,14 @@
 
 using namespace std;
 
-int N, i , jumlah ;
-
-int main() {
-
-    i = 1;
-    jumlah = 0;
-
+void inputN(int &N) {
     cout << "Masukkan N: ";
     cin >> N;
+}
+
+void hitungDanCetakDeret(int N, int &jumlah) {
+    int i = 1;
+    jumlah = 0;
 
     while (i <= N) {
         jumlah = jumlah + i;
@@ -22,8 +21,18 @@ int main() {
 
         i++;
     }
+}
 
+void tampilkanHasil(int jumlah) {
     cout << " = " << jumlah;
+}
+
+int main() {
+    int N, jumlah;
+
+    inputN(N);
+    hitungDanCetakDeret(N, jumlah);
+    tampilkanHasil(jumlah);
 
     return 0;
 }
