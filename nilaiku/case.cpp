@@ -3,7 +3,6 @@
 #include <string>
 using namespace std;
 
-// Tipe data (ADT) untuk menyimpan identitas dan hasil nilai mahasiswa.
 struct Mahasiswa {
     string nim;
     string nama;
@@ -38,7 +37,6 @@ float rataTugas;
 float rataUTS;
 float rataUAS;
 
-// Fungsi utama; program ini belum memiliki prosedur void yang terpisah.
 int main() {
     cout << "=== PROGRAM NILAIKU ===" << endl;
 
@@ -55,7 +53,6 @@ int main() {
         return 0;
     }
 
-    // Bagian prosedural input dan perhitungan masih berada di dalam main().
     for (indeksMahasiswa = 0;
          indeksMahasiswa < jumlahMahasiswa;
          indeksMahasiswa = indeksMahasiswa + 1) {
@@ -183,7 +180,7 @@ int main() {
     cout << "Rata-rata UTS   : " << rataUTS << endl;
     cout << "Rata-rata UAS   : " << rataUAS << endl;
 
-    // Inovasi: mencari komponen kelas dengan rata-rata terendah untuk dievaluasi.
+    // Inovasi
     if (rataTugas <= rataUTS && rataTugas <= rataUAS) {
         cout << "Perlu perbaikan pada Tugas" << endl;
     } else if (rataUTS <= rataTugas && rataUTS <= rataUAS) {
