@@ -15,14 +15,14 @@ bool bacaInteger(string pesan, int& nilai) { // int& parameter referensi agar ni
     while (true) {
         cout << pesan;
         if (cin >> nilai) {
-            cin.ignore(10000, '\n'); // Buang sisa input buffer sampe 10000 karakter sampai akhir baris
+            cin.ignore(10000, '\n'); 
             return true;
         }
-        if (cin.eof()) { // Berhenti saat pengguna mengakhiri input
+        if (cin.eof()) { 
             return false;
         }
-        cin.clear(); // Hapus status error agar input berikutnya dapat dibaca
-        cin.ignore(10000, '\n'); // Buang teks yang bukan bilangan bulat
+        cin.clear(); 
+        cin.ignore(10000, '\n'); 
         cout << "Input harus berupa bilangan bulat.\n";
     }
 }
@@ -74,16 +74,17 @@ Mahasiswa hitungHasil(Mahasiswa data, float nilai[]) {
 }
 
 int cariMahasiswa(Mahasiswa data[], int jumlah, string nim) {
-    for (int i = 0; i < jumlah; i = i + 1) {
+    int i = 0;
+    while (i < jumlah) {
         if (data[i].nim == nim) {
             return i; // Indeks digunakan sebagai posisi data
         }
+        i = i + 1;
     }
     return -1; // Tanda bahwa NIM tidak ditemukan
 }
 
-bool tambahMahasiswa(Mahasiswa data[], float nilai[][3],
-                     int& jumlah) {
+bool tambahMahasiswa(Mahasiswa data[], float nilai[][3], int& jumlah) {
     if (jumlah == 100) { // Array dibatasi untuk 100 mahasiswa
         cout << "Data mahasiswa sudah penuh.\n";
         return true;
@@ -121,8 +122,10 @@ bool tambahMahasiswa(Mahasiswa data[], float nilai[][3],
     }
 
     data[jumlah] = mahasiswaBaru;
-    for (int i = 0; i < 3; i = i + 1) {
+    int i = 0;
+    while (i < 3) {
         nilai[jumlah][i] = nilaiBaru[i]; // Simpan komponen nilai pada indeks yang sama
+        i = i + 1;
     }
     jumlah = jumlah + 1;
     cout << "Data mahasiswa berhasil ditambahkan.\n";
@@ -147,13 +150,16 @@ void tampilkanSemua(Mahasiswa data[], float nilai[][3], int jumlah) {
         return;
     }
 
-    for (int i = 0; i < jumlah; i = i + 1) {
+    int i = 0;
+    while (i < jumlah) {
         cout << "\nData mahasiswa ke-" << i + 1 << '\n';
         tampilkanMahasiswa(data, nilai, i);
+        i = i + 1;
     }
 }
 
 void cariDanTampilkan(Mahasiswa data[], float nilai[][3], int jumlah) {
+    int indeks;
     string nim;
     cout << "Masukkan NIM yang dicari: ";
     if (!(cin >> nim)) {
@@ -162,7 +168,7 @@ void cariDanTampilkan(Mahasiswa data[], float nilai[][3], int jumlah) {
     }
     cin.ignore(10000, '\n');
 
-    int indeks = cariMahasiswa(data, jumlah, nim);
+    indeks = cariMahasiswa(data, jumlah, nim);
     if (indeks == -1) {
         cout << "Data mahasiswa tidak ditemukan.\n";
     } else {
@@ -171,6 +177,8 @@ void cariDanTampilkan(Mahasiswa data[], float nilai[][3], int jumlah) {
 }
 
 bool ubahNilaiMahasiswa(Mahasiswa data[], float nilai[][3], int jumlah) {
+    int indeks;
+    float nilaiBaru[3];
     string nim;
     cout << "Masukkan NIM yang nilainya akan diubah: ";
     if (!(cin >> nim)) {
@@ -178,13 +186,13 @@ bool ubahNilaiMahasiswa(Mahasiswa data[], float nilai[][3], int jumlah) {
     }
     cin.ignore(10000, '\n');
 
-    int indeks = cariMahasiswa(data, jumlah, nim);
+    indeks = cariMahasiswa(data, jumlah, nim);
     if (indeks == -1) {
         cout << "Data mahasiswa tidak ditemukan.\n";
         return true;
     }
 
-    float nilaiBaru[3];
+    nilaiBaru[3];
     if (!bacaNilai("Nilai tugas baru: ", nilaiBaru[0])) {
         return false;
     }
@@ -195,8 +203,10 @@ bool ubahNilaiMahasiswa(Mahasiswa data[], float nilai[][3], int jumlah) {
         return false;
     }
 
-    for (int i = 0; i < 3; i = i + 1) {
+    int i = 0;
+    while (i < 3) {
         nilai[indeks][i] = nilaiBaru[i];
+        i = i + 1;
     }
     data[indeks] = hitungHasil(data[indeks], nilai[indeks]); // Hitung ulang status dan nilai huruf
     cout << "Nilai mahasiswa berhasil diubah.\n";
@@ -218,54 +228,73 @@ bool hapusMahasiswa(Mahasiswa data[],
         return true;
     }
 
-    for (int i = indeks; i < jumlah - 1; i = i + 1) { // Geser data ke kiri untuk menutup posisi kosong
+    int i = indeks;
+    while (i < jumlah - 1) { // Geser data ke kiri untuk menutup posisi kosong
         data[i] = data[i + 1];
-        for (int j = 0; j < 3; j = j + 1) {
+        int j = 0;
+        while (j < 3) {
             nilai[i][j] = nilai[i + 1][j];
+            j = j + 1;
         }
+        i = i + 1;
     }
     jumlah = jumlah - 1; // Data terakhir tidak lagi dihitung sebagai aktif
     cout << "Data mahasiswa berhasil dihapus.\n";
     return true;
 }
 
-void urutkanMahasiswa(Mahasiswa data[],
-                      float nilai[][3], int jumlah) {
+void urutkanMahasiswa(Mahasiswa data[], float nilai[][3], int jumlah) {
+    int i, j, k;
+    float nilaiSementara;
+    Mahasiswa sementara;
+
     if (jumlah == 0) {
         cout << "Belum ada data mahasiswa untuk diurutkan.\n";
         return;
     }
 
-    for (int i = 0; i < jumlah - 1; i = i + 1) { // Bubble sort menempatkan satu nilai terbesar per putaran
-        for (int j = 0; j < jumlah - i - 1; j = j + 1) {
+    i = 0;
+    while (i < jumlah - 1) { // Bubble sort menempatkan satu nilai terbesar per putaran
+        j = 0;
+        while (j < jumlah - i - 1) {
             if (data[j].nilaiAkhir < data[j + 1].nilaiAkhir) {
-                Mahasiswa sementara = data[j]; // Tukar data mahasiswa beserta posisi rangkingnya
+                sementara = data[j]; // Tukar data mahasiswa beserta posisi rangkingnya
                 data[j] = data[j + 1];
                 data[j + 1] = sementara;
 
-                for (int k = 0; k < 3; k = k + 1) {
-                    float nilaiSementara = nilai[j][k];
+                k = 0;
+                while (k < 3) {
+                    nilaiSementara = nilai[j][k];
                     nilai[j][k] = nilai[j + 1][k];
                     nilai[j + 1][k] = nilaiSementara;
+                    k = k + 1;
                 }
             }
+            j = j + 1;
         }
+        i = i + 1;
     }
     cout << "Data berhasil diurutkan dari nilai tertinggi.\n";
 }
 
 void rekapKelas(Mahasiswa data[], float nilai[][3], int jumlah) {
+    float totalNilai,nilaiTertinggi,nilaiTerendah,totalKomponen[3],rataTugas,rataUTS,rataUAS;
     if (jumlah == 0) {
         cout << "Belum ada data untuk direkap.\n";
         return;
     }
 
-    float totalNilai = 0;
-    float nilaiTertinggi = data[0].nilaiAkhir;
-    float nilaiTerendah = data[0].nilaiAkhir;
-    float totalKomponen[3] = {0, 0, 0};
+    totalNilai = 0;
+    nilaiTertinggi = data[0].nilaiAkhir;
+    nilaiTerendah = data[0].nilaiAkhir;
+    totalKomponen[0] = 0;
+    totalKomponen[1] = 0;
+    totalKomponen[2] = 0;
 
-    for (int i = 0; i < jumlah; i = i + 1) {
+    int i;
+    
+    i = 0;
+    while (i < jumlah) {
         totalNilai += data[i].nilaiAkhir;
         if (data[i].nilaiAkhir > nilaiTertinggi) {
             nilaiTertinggi = data[i].nilaiAkhir;
@@ -273,14 +302,17 @@ void rekapKelas(Mahasiswa data[], float nilai[][3], int jumlah) {
         if (data[i].nilaiAkhir < nilaiTerendah) {
             nilaiTerendah = data[i].nilaiAkhir;
         }
-        for (int j = 0; j < 3; j = j + 1) {
+        int j = 0;
+        while (j < 3) {
             totalKomponen[j] += nilai[i][j];
+            j = j + 1;
         }
+        i = i + 1;
     }
 
-    float rataTugas = totalKomponen[0] / jumlah; // Bagi total komponen dengan jumlah mahasiswa
-    float rataUTS = totalKomponen[1] / jumlah;
-    float rataUAS = totalKomponen[2] / jumlah;
+    rataTugas = totalKomponen[0] / jumlah; // Bagi total komponen dengan jumlah mahasiswa
+    rataUTS = totalKomponen[1] / jumlah;
+    rataUAS = totalKomponen[2] / jumlah;
 
     cout << fixed << setprecision(2);
     cout << "Rata-rata kelas : " << totalNilai / jumlah << '\n';
